@@ -62,10 +62,10 @@ const c = {
 
 /**
  * Supported Node.js versions. Keep in step with "engines" in package.json, the
- * CI matrix and the README. Vite 8 needs ^20.19.0 or >=22.12.0, where
- * require() of ES modules works without a flag.
+ * CI matrix and the README. Vitest 5 supports ^22.12.0 || ^24.0.0 || >=26.0.0,
+ * which also satisfies Vite 8 (^20.19.0 || >=22.12.0).
  */
-const NODE_SUPPORTED = "^20.19.0 || >=22.12.0";
+const NODE_SUPPORTED = "^22.12.0 || ^24.0.0 || >=26.0.0";
 
 /** Whether a Node version satisfies a range of `^x.y.z` / `>=x.y.z` clauses. */
 function nodeSatisfies(version: string, range: string): boolean {

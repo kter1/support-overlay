@@ -24,6 +24,7 @@ packages/connectors/src/zendesk/adapter.js.map
 # Tooling caches
 .vite/
 **/.vite/
+.vitest/
 
 # Logs
 *.log

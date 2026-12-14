@@ -92,7 +92,7 @@ and the app has not been loaded in a live Zendesk instance.
 
 ## Quick Start
 
-**Prerequisites:** [Node.js 20.19+ or 22.12+](https://nodejs.org) and
+**Prerequisites:** [Node.js 22.12+, 24 or 26+](https://nodejs.org) and
 [Docker Desktop](https://www.docker.com/products/docker-desktop/) — running,
 not just installed. Nothing else.
 

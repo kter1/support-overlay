@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20.x, 22.x]
+        node-version: [22.x, 24.x]
     services:
       postgres:
         image: postgres:16-alpine
@@ -68,7 +68,7 @@ jobs:
           # A silent skip here would hide the one property that cannot be
           # verified any other way.
           npx vitest run apps/api/test/concurrency.test.ts --reporter=json \
-            > .tmp-concurrency.json
+            --outputFile=.tmp-concurrency.json
           node -e "
             const r = require('./.tmp-concurrency.json');
             if (r.numTotalTests === 0 || r.numPassedTests === 0) {
