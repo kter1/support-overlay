@@ -51,6 +51,9 @@ const server = Fastify({
 server.register(cors, {
   origin: corsOriginRule(),
   credentials: true,
+  // Explicit because @fastify/cors 11 narrowed its default to GET,HEAD,POST,
+  // which would fail the browser preflight for PATCH /ops/tenant-config.
+  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
 });
 
 server.register(helmet, { contentSecurityPolicy: false });

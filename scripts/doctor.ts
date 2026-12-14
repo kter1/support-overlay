@@ -65,12 +65,12 @@ function checkNode() {
   const match = raw.match(/^v(\d+)/);
   const major = match ? parseInt(match[1], 10) : 0;
 
-  if (major >= 18) {
-    pass("Node.js version", `${raw} ✓ (requires >=18)`);
+  if (major >= 20) {
+    pass("Node.js version", `${raw} ✓ (requires >=20)`);
   } else {
     fail(
       "Node.js version",
-      `${raw} — requires >=18`,
+      `${raw} — requires >=20`,
       `Install Node.js 22 via nvm:\n    nvm install 22 && nvm use 22\n  Or download: https://nodejs.org`
     );
   }
