@@ -8,7 +8,7 @@
  */
 import { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { safeErrorInfo } from "./logging";
-import { z, ZodError, ZodTypeAny } from "zod";
+import { z, ZodError, ZodType } from "zod";
 
 export interface ErrorBody {
   error: string;
@@ -50,7 +50,7 @@ export const forbidden = (message: string, hint?: string) =>
  * "invalid input syntax for type uuid", which is both a 500 for what is really
  * a client mistake and a small leak of the storage layer.
  */
-export function parseParams<S extends ZodTypeAny>(
+export function parseParams<S extends ZodType>(
   schema: S,
   params: unknown
 ): z.infer<S> {
@@ -66,7 +66,7 @@ export function parseParams<S extends ZodTypeAny>(
  * Validate and narrow a request body. Throws an ApiError carrying field-level
  * detail, which is safe: it describes the caller's own input, not ours.
  */
-export function parseBody<S extends ZodTypeAny>(
+export function parseBody<S extends ZodType>(
   schema: S,
   body: unknown
 ): z.infer<S> {
@@ -79,7 +79,7 @@ export function parseBody<S extends ZodTypeAny>(
 }
 
 function zodDetails(error: ZodError): Array<{ field: string; message: string }> {
-  return error.errors.map((issue) => ({
+  return error.issues.map((issue) => ({
     field: issue.path.join(".") || "(root)",
     message: issue.message,
   }));

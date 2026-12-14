@@ -15,18 +15,21 @@ const idempotencyKey = z
   .max(200)
   .regex(/^[A-Za-z0-9._:-]+$/, "may contain letters, digits, and . _ : -");
 
-const uuid = z.string().uuid("must be a UUID");
+/**
+ * Any 8-4-4-4-12 hex id, which is what Postgres' uuid type accepts. Not
+ * z.uuid(): that enforces RFC 9562 version and variant bits and would reject
+ * the fixed demo seed ids (e.g. 10000000-0000-0000-0000-000000000001).
+ */
+const uuid = z.guid("must be a UUID");
 
 export const initiateActionBody = z.object({
-  action_type: z.nativeEnum(ActionType, {
-    errorMap: () => ({
-      message: `must be one of: ${Object.values(ActionType).join(", ")}`,
-    }),
+  action_type: z.enum(ActionType, {
+    error: () => `must be one of: ${Object.values(ActionType).join(", ")}`,
   }),
   issue_id: uuid,
   idempotency_key: idempotencyKey,
   action_params: z
-    .record(z.unknown())
+    .record(z.string(), z.unknown())
     .optional()
     .transform((value): Record<string, unknown> => value ?? {}),
 });
