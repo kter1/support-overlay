@@ -60,17 +60,34 @@ const c = {
 
 // ─── Check 1: Node version ────────────────────────────────────────────────────
 
-function checkNode() {
-  const raw = process.version; // "v20.11.0"
-  const match = raw.match(/^v(\d+)/);
-  const major = match ? parseInt(match[1], 10) : 0;
+/**
+ * Supported Node.js versions. Keep in step with "engines" in package.json, the
+ * CI matrix and the README. Vite 8 needs ^20.19.0 or >=22.12.0, where
+ * require() of ES modules works without a flag.
+ */
+const NODE_SUPPORTED = "^20.19.0 || >=22.12.0";
 
-  if (major >= 20) {
-    pass("Node.js version", `${raw} ✓ (requires >=20)`);
+/** Whether a Node version satisfies a range of `^x.y.z` / `>=x.y.z` clauses. */
+function nodeSatisfies(version: string, range: string): boolean {
+  const have = version.replace(/^v/, "").split(".").map((n) => parseInt(n, 10));
+  return range.split("||").some((clause) => {
+    const m = clause.trim().match(/^(\^|>=)(\d+)\.(\d+)\.(\d+)$/);
+    if (!m) return false;
+    const want = [m[2], m[3], m[4]].map((n) => parseInt(n, 10));
+    const cmp = have[0] - want[0] || have[1] - want[1] || have[2] - want[2];
+    return m[1] === ">=" ? cmp >= 0 : have[0] === want[0] && cmp >= 0;
+  });
+}
+
+function checkNode() {
+  const raw = process.version; // "v22.12.0"
+
+  if (nodeSatisfies(raw, NODE_SUPPORTED)) {
+    pass("Node.js version", `${raw} ✓ (requires ${NODE_SUPPORTED})`);
   } else {
     fail(
       "Node.js version",
-      `${raw} — requires >=20`,
+      `${raw} — requires ${NODE_SUPPORTED}`,
       `Install Node.js 22 via nvm:\n    nvm install 22 && nvm use 22\n  Or download: https://nodejs.org`
     );
   }
