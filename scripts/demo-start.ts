@@ -131,7 +131,7 @@ function startDockerServices() {
       cwd: ROOT,
     });
     ok("Docker services started");
-  } catch (err) {
+  } catch {
     fail(
       "docker compose up failed",
       `Check docker-compose logs: docker compose -f infra/docker-compose.yml logs`

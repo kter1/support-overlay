@@ -122,7 +122,7 @@ async function checkApiHealth() {
         `Check API logs — npm run dev --workspace=apps/api`
       );
     }
-  } catch (err) {
+  } catch {
     fail(
       "API /health",
       `Connection refused on port ${API_PORT}`,

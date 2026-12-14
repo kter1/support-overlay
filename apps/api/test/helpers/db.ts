@@ -104,7 +104,8 @@ async function createPgliteDb(): Promise<TestDb> {
       await db.exec(sql);
     } catch (err) {
       throw new Error(
-        `Migration ${file} failed: ${err instanceof Error ? err.message : String(err)}`
+        `Migration ${file} failed: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err }
       );
     }
   }
@@ -151,7 +152,8 @@ async function createServerDb(): Promise<TestDb> {
       `TEST_DATABASE_URL is set but the server is unreachable, so no suite can ` +
         `run: ${err instanceof Error ? err.message : String(err)}\n` +
         `Start Postgres, or unset TEST_DATABASE_URL to fall back to PGlite ` +
-        `(which skips the concurrency suite).`
+        `(which skips the concurrency suite).`,
+      { cause: err }
     );
   }
 
@@ -169,7 +171,8 @@ async function createServerDb(): Promise<TestDb> {
       await pool.query(sql);
     } catch (err) {
       throw new Error(
-        `Migration ${file} failed: ${err instanceof Error ? err.message : String(err)}`
+        `Migration ${file} failed: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err }
       );
     }
   }

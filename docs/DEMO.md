@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Docker Desktop running
-- Node.js 22.12+, 24 or 26+ (`node --version`)
+- Node.js 22.13+, 24 or 26+ (`node --version`)
 - npm 9+ (`npm --version`)
 
 ## Setup

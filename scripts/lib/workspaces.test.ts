@@ -16,7 +16,7 @@ import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { missingWorkspaceLinks, missingWorkspaceBuilds, declaredWorkspacePackages } = require("./workspaces");
 
 let root: string;

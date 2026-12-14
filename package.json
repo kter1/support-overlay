@@ -31,20 +31,20 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.3.11",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.11.0",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
     "concurrently": "^8.2.2",
     "dotenv": "^16.4.0",
-    "eslint": "^8.57.0",
+    "eslint": "^10.17.0",
     "pg": "^8.11.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": "^22.12.0 || ^24.0.0 || >=26.0.0",
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0",
     "npm": ">=9.0.0"
   }
 }
