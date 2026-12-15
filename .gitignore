@@ -40,3 +40,6 @@ pnpm-debug.log*
 # Zendesk app build output
 dist/
 .tmp-concurrency.json
+
+# Exported by docs/generate-diagrams.sh; the docs embed Mermaid instead
+docs/architecture-diagram.png

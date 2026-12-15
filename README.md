@@ -48,6 +48,7 @@ and the app has not been loaded in a live Zendesk instance.
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [Demo - First Run](#demo---first-run)
+- [Zendesk app](#zendesk-app)
 - [Architecture](#architecture)
 - [Development](#development)
 - [Testing And CI](#testing-and-ci)
@@ -85,7 +86,7 @@ and the app has not been loaded in a live Zendesk instance.
   no endpoint accepts a caller-supplied tenant id.
 - **Real Zendesk app.** ZAF v2 ticket sidebar; `npm run app:package` produces an
   installable zip. Backend calls go through Zendesk's server-side proxy, so the
-  credential never reaches the browser. See `docs/ZENDESK_APP.md`.
+  credential never reaches the browser. See [`docs/ZENDESK_APP.md`](docs/ZENDESK_APP.md).
 - One-command local startup: `npm run demo:start`. Diagnostics: `npm run doctor`.
   Smoke checks: `npm run demo:smoke`.
 
@@ -108,8 +109,9 @@ tickets, and brings up the API, the worker, and the sidebar.
 
 Then open **<http://localhost:5173>**.
 
-Six tickets appear in the left rail. **Start with #10006** — it is the one the
-overlay was built for:
+Five tickets appear in the left rail. **Start with #10006** — it is the one the
+overlay was built for. The sixth, #10004, is the already-resolved ticket behind
+#10005's warning; open it at <http://localhost:5173/?ticket=10004>.
 
 | Ticket | What it shows |
 |---|---|
@@ -117,7 +119,7 @@ overlay was built for:
 | **#10001** | Happy path — evidence matches, one click resolves it |
 | **#10002** | The Shopify order is gone. Last known state is shown, and the card says so rather than pretending |
 | **#10003** | A previous action whose outcome was never confirmed, held for an operator instead of retried |
-| **#10004** | The original request behind #10005, refunded two weeks earlier |
+| **#10004** | The original request behind #10005, already refunded. Not in the rail — open it by URL |
 | **#10005** | **A refund was already issued for this order on another ticket.** The warning sits above the buttons |
 
 To stop everything: `Ctrl-C`, then `npm run infra:down`.
@@ -152,10 +154,6 @@ If your local state is inconsistent:
 npm run demo:reset
 ```
 
-![Architecture diagram for support-overlay showing sidebar, API, Postgres, outbox worker, and third-party connectors](docs/architecture-diagram.png)
-
-Alt text: architecture diagram showing Zendesk sidebar -> Fastify API -> Postgres -> outbox worker -> Stripe, Shopify, and Zendesk connectors.
-
 ## Zendesk app
 
 ```bash
@@ -168,7 +166,30 @@ install guide, including why the token stays server-side:
 
 ## Architecture
 
-See `ARCHITECTURE.md` for component details, data flows, and diagram source.
+```mermaid
+graph LR
+  subgraph UI
+    ZS["Zendesk Sidebar (React)"]
+  end
+
+  subgraph Backend
+    API["Fastify API (:3001)"]
+    Worker["Outbox Worker (DB polling)"]
+  end
+
+  DB[(Postgres :5432)]
+
+  ZS -->|HTTP/REST JSON| API
+  API -->|Reads/Writes| DB
+  API -->|Enqueues outbox events| DB
+  Worker -->|Polls outbox rows| DB
+  Worker -->|HTTPS| StripeAPI[Stripe API]
+  Worker -->|HTTPS| ShopifyAPI[Shopify API]
+  Worker -->|HTTPS| ZendeskAPI[Zendesk API]
+```
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for component details, data flows, and
+the exactly-once design.
 
 ## Development
 
@@ -201,7 +222,7 @@ CI validates:
 CI runs a Postgres service so the multi-worker concurrency suite executes rather
 than skipping, and fails if it did not run.
 
-See `TESTS.md`. The two suites that matter most are
+See [`TESTS.md`](TESTS.md). The two suites that matter most are
 `apps/api/test/exactly-once.test.ts` — real timeouts and provider rejections
 driven through the adapter, asserted against the effects ledger and the
 provider's own record — and `apps/api/test/concurrency.test.ts`, which races
@@ -209,4 +230,4 @@ real workers over a shared backlog.
 
 ## Contributing
 
-See `CONTRIBUTING.md`.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md).

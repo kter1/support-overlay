@@ -6,6 +6,7 @@
 
 import React from "react";
 import Icon from "./Icon";
+import { formatAge } from "../lib/age";
 
 interface DegradedBannerProps {
   isSourceUnavailable: boolean;
@@ -35,9 +36,7 @@ export default function DegradedBanner({
   }
 
   if (freshnessStatus === "STALE") {
-    const age = evidenceFetchedAt
-      ? Math.round((Date.now() - new Date(evidenceFetchedAt).getTime()) / 60000)
-      : null;
+    const age = evidenceFetchedAt ? formatAge(evidenceFetchedAt) : null;
 
     return (
       <div style={styles.staleBanner}>
@@ -45,7 +44,7 @@ export default function DegradedBanner({
         <div>
           <div style={styles.title}>Evidence may not reflect the latest state</div>
           <div style={styles.detail}>
-            {age !== null ? `Last fetched ${age}m ago.` : "Last fetch time unknown."}{" "}
+            {age !== null ? `Last fetched ${age}.` : "Last fetch time unknown."}{" "}
             Consider refreshing before taking action.
           </div>
         </div>

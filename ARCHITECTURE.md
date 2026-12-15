@@ -161,7 +161,7 @@ is substituted by Zendesk outside the browser. See `docs/ZENDESK_APP.md`.
 
 ## Artifacts
 
-- Mermaid source: `docs/architecture.mmd`
-- Rendered PNG: `docs/architecture-diagram.png`
-- Demo GIF placeholder: `docs/demo-workflow.gif`
-- Generation helper: `docs/generate-diagrams.sh`
+- Mermaid source: `docs/architecture.mmd` (same diagram as above; GitHub renders
+  the Markdown copy directly)
+- PNG export on demand: `docs/generate-diagrams.sh`
+- Demo recording: `docs/media/` (see `docs/PORTFOLIO_DEMO.md` to re-record)
